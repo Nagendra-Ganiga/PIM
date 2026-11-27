@@ -32,6 +32,7 @@ import { Images } from '../../../assets/images/Images';
 
 type InputTextProps = {
   labelText?: string;
+  label?: boolean;
   floatingLabel?: boolean;
   placeholder?: string;
   value?: string;
@@ -57,6 +58,7 @@ type InputTextProps = {
 
 export default function InputText({
   labelText = 'Name',
+  label,
   floatingLabel = true,
   placeholder,
   value = '',
@@ -138,7 +140,7 @@ export default function InputText({
 
   return (
     <View>
-      <Text className={labelClassName}>{labelText}</Text>
+      {label && <Text className={labelClassName}>{labelText}</Text>}
 
       <View className="relative">
         {/* Left Custom Icon */}

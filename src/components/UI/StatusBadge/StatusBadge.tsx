@@ -15,6 +15,7 @@ type StatusBadgeProps = {
   statusType: StatusType;
   title?: string;
   variant?: 'badge' | 'dot';
+  icon?: React.ReactNode;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -23,8 +24,8 @@ const StatusStyles: Record<
   { background: string; text: string; dot: string }
 > = {
   active: {
-    background: 'bg-brandNavyBase',
-    text: 'text12BBrandNavy',
+    background: 'bg-brandNavy',
+    text: 'text12BBrandNavyBase',
     dot: 'bg-brandNavyBase',
   },
   review: {
@@ -68,6 +69,7 @@ export default function StatusBadge({
   statusType,
   title,
   variant = 'badge',
+  icon,
   style: customStyle,
 }: StatusBadgeProps) {
   const style = StatusStyles[statusType];
@@ -79,6 +81,7 @@ export default function StatusBadge({
     return (
       <View className="flex-row items-center gap-[6px]" style={customStyle}>
         <View className={`w-[8px] h-[8px] rounded-full ${style.dot}`} />
+        {icon && <View className="shrink-0">{icon}</View>}
         <Text className={style.text}>{label}</Text>
       </View>
     );
@@ -86,9 +89,10 @@ export default function StatusBadge({
 
   return (
     <View
-      className={`${style.background} rounded-full px-[12px] py-[6px] items-center justify-center`}
+      className={`${style.background} rounded-full px-[12px] py-[6px] items-center justify-center flex-row gap-[10px]`}
       style={customStyle}
     >
+      {icon && <View className="shrink-0">{icon}</View>}
       <Text className={style.text}>{label}</Text>
     </View>
   );

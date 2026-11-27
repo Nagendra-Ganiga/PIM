@@ -34,6 +34,8 @@ export default function Header({
               buttonType="icon"
               onPress={() => navigation.goBack()}
               icon={<ArrowLeft size={20} />}
+              paddingHorizontal={10}
+              paddingVertical={10}
             />
           </View>
         )}

@@ -44,7 +44,11 @@ export default function Sidebar() {
         key={item.id}
         activeOpacity={0.7}
         onPress={() => {
-          if (item.id === 'Home' || item.id === 'Schedules') {
+          if (
+            item.id === 'Home' ||
+            item.id === 'Schedules' ||
+            item.id === 'Count'
+          ) {
             navigation.navigate(item.id);
           }
         }}

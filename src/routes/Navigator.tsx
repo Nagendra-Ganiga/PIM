@@ -36,6 +36,14 @@ const Navigator = ({ isShowLogin }: NavigatorProps) => {
             name={ROUTES.pageNameSchedules}
             component={ROUTES.pageSchedules}
           />
+          <Stack.Screen
+            name={ROUTES.pageNameCount}
+            component={ROUTES.pageCount}
+          />
+          <Stack.Screen
+            name={ROUTES.pageNameRecord}
+            component={ROUTES.pageRecord}
+          />
         </>
       )}
     </Stack.Navigator>
